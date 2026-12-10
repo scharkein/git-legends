@@ -14,9 +14,9 @@ concurrency:
 
 env:
   STORAGE_PREFIX: stesgitpgit
-  CLASS_NAME: "{{ vars.CLASS_NAME}}"
-  GROUP_NAME: "{{vars.GROUP_NAME}}"
-  TEAM_MEMBERS: "{{vars.TEAM_MEMBERS}}"
+  CLASS_NAME: "${{ vars.CLASS_NAME}}"
+  GROUP_NAME: "${{vars.GROUP_NAME}}"
+  TEAM_MEMBERS: "${{vars.TEAM_MEMBERS}}"
 
 jobs:
   deploy:
@@ -29,7 +29,7 @@ jobs:
 
       - name: Vérifier les variables et le secret
         env:
-          SAS_TOKEN: "{{secret.AZURE_STORAGE_SAS_TOKEN}}"
+          SAS_TOKEN: "${{secret.AZURE_STORAGE_SAS_TOKEN}}"
         run: |
           erreur=0
           if [[ ! "$CLASS_NAME" =~ ^SRC[A-Z0-9]{1,6}$ ]]; then
@@ -79,7 +79,7 @@ jobs:
 
       - name: Déployer sur Azure
         env:
-          AZURE_STORAGE_SAS_TOKEN: "{{secret.AZURE_STORAGE_SAS_TOKEN}}"
+          AZURE_STORAGE_SAS_TOKEN: "${{secret.AZURE_STORAGE_SAS_TOKEN}}"
         run: |
           # ex. stesgitpgitsrc2
           export AZURE_STORAGE_ACCOUNT="${STORAGE_PREFIX}${CLASS_NAME,,}"
