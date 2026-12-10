@@ -47,7 +47,8 @@ window.GAME_DATA = {
     "Raspberry Pi qui héberge tout son réseau",
     "Carnet rempli d'adresses IP",
     "Casque antibruit pour la salle serveur",
-    "Câble console bleu de Cisco"
+    "Câble console bleu de Cisco",
+    "Câble console rouge de Cisco"
   ],
 
   // devises d'équipe
